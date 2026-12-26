@@ -1,4 +1,4 @@
-name: Build LM Hub Bridge Windows EXE
+name: Build LM Hub Bridge Windows EXE v2
 
 on:
   push:
@@ -21,8 +21,8 @@ jobs:
       - name: Install PyInstaller
         run: pip install pyinstaller
 
-      - name: Build EXE
-        run: pyinstaller --onefile --windowed --icon=app.ico --add-data "app.ico;." --name "LMHubBridge" bridge.py
+      - name: Build EXE (with UAC Admin)
+        run: pyinstaller --onefile --windowed --uac-admin --icon=app.ico --add-data "app.ico;." --name "LMHubBridge" bridge.py
 
       - name: Upload EXE to Release
         env:
@@ -30,6 +30,6 @@ jobs:
         run: |
           gh release view latest 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create latest --title "Latest Build" --notes "LM Hub Bridge Windows EXE"
+            gh release create latest --title "Latest Build" --notes "LM Hub Bridge v2 Windows EXE"
           }
           gh release upload latest dist/LMHubBridge.exe --clobber
